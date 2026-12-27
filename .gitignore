@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output & caches
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Environment & secrets (NEVER commit .env!)
+.env
+.env.local
+.env.*.local
+
+# SQLite database files
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# IDE, Logs & OS
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

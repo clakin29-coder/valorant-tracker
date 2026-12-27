@@ -1,0 +1,25 @@
+{
+  "name": "valorant-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/backend",
+    "packages/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c cyan,magenta \"npm run dev -w @valtracker/backend\" \"npm run dev -w @valtracker/frontend\"",
+    "dev:backend": "npm run dev -w @valtracker/backend",
+    "dev:frontend": "npm run dev -w @valtracker/frontend",
+    "build": "npm run build -w @valtracker/shared && npm run build -w @valtracker/backend && npm run build -w @valtracker/frontend",
+    "typecheck": "npm run typecheck -w @valtracker/shared && npm run typecheck -w @valtracker/backend && npm run typecheck -w @valtracker/frontend",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
